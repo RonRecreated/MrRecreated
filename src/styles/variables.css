@@ -1,0 +1,124 @@
+:root {
+    /* ========================================
+       BRAND COLORS
+    ======================================== */
+
+    --color-charcoal: #242226;
+    --color-charcoal-dark: #171619;
+    --color-charcoal-light: #343137;
+
+    --color-gold: #D4AF77;
+    --color-gold-light: #E8CB9D;
+    --color-gold-dark: #A88755;
+
+    --color-ivory: #F5F0E8;
+    --color-walnut: #594235;
+    --color-gray: #A8A4A0;
+
+    --color-pink: #FF5A8A;
+
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+
+
+    /* ========================================
+       SEMANTIC COLORS
+    ======================================== */
+
+    --background-primary: var(--color-charcoal);
+    --background-secondary: var(--color-charcoal-dark);
+    --background-surface: var(--color-charcoal-light);
+
+    --text-primary: var(--color-ivory);
+    --text-secondary: var(--color-gray);
+    --text-accent: var(--color-gold);
+
+    --border-primary: rgba(212, 175, 119, 0.3);
+    --border-secondary: rgba(255, 255, 255, 0.1);
+
+    --overlay-dark: rgba(0, 0, 0, 0.65);
+
+
+    /* ========================================
+       TYPOGRAPHY
+    ======================================== */
+
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', Arial, sans-serif;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 3rem;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+
+    /* ========================================
+       SPACING
+    ======================================== */
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+
+
+    /* ========================================
+       BORDER RADIUS
+    ======================================== */
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+
+    /* ========================================
+       SHADOWS AND LIGHTING
+    ======================================== */
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+
+    --glow-gold: 0 0 20px rgba(212, 175, 119, 0.25);
+
+    --glow-gold-strong: 0 0 35px rgba(212, 175, 119, 0.45);
+
+
+    /* ========================================
+       ANIMATION AND TRANSITIONS
+    ======================================== */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 600ms ease;
+    --transition-cinematic: 1200ms ease-in-out;
+
+
+    /* ========================================
+       VISUAL LAYERS
+    ======================================== */
+
+    --z-background: 0;
+    --z-furniture: 10;
+    --z-objects: 20;
+    --z-avatar: 30;
+    --z-dialogue: 40;
+    --z-navigation: 50;
+    --z-overlay: 60;
+    --z-modal: 70;
+}

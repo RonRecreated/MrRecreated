@@ -1,0 +1,417 @@
+/* ========================================
+   ROOM 00 - ENTRANCE
+======================================== */
+
+.room-entrance {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(212, 175, 119, 0.12),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #242226,
+            #121113
+        );
+}
+
+
+/* ========================================
+   ROOM 01 - MAIN OFFICE
+======================================== */
+
+.room-office {
+    background:
+        radial-gradient(
+            ellipse at 50% 10%,
+            rgba(212, 175, 119, 0.15),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #39363C 0%,
+            #242226 78%,
+            #594235 78%,
+            #30251F 100%
+        );
+}
+
+
+/* ========================================
+   ROOM 02 - APP SHOWROOM
+======================================== */
+
+.room-apps {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(75, 143, 183, 0.2),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #213444 0%,
+            #131E28 78%,
+            #263542 78%,
+            #111820 100%
+        );
+}
+
+
+/* ========================================
+   ROOM 03 - INSPIRATION LIBRARY
+======================================== */
+
+.room-library {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(237, 180, 100, 0.2),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #503C29 0%,
+            #30251B 78%,
+            #63462D 78%,
+            #35271C 100%
+        );
+}
+
+
+/* ========================================
+   ROOM 04 - INNOVATION ROOM
+======================================== */
+
+.room-innovation {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(147, 103, 210, 0.18),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #30273E 0%,
+            #18151F 78%,
+            #302A37 78%,
+            #141219 100%
+        );
+}
+
+
+/* ========================================
+   ROOM 05 - PERSONAL STUDY
+======================================== */
+
+.room-about {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(212, 175, 119, 0.18),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #493631 0%,
+            #2E2220 78%,
+            #583B30 78%,
+            #281C19 100%
+        );
+}
+
+/* ========================================
+   SHARED ROOM CONTENT
+======================================== */
+
+.room-content {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-lg);
+
+    padding: var(--space-xl);
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    pointer-events: auto;
+}
+
+
+/* ========================================
+   ROOM NUMBER
+======================================== */
+
+.room-number {
+    color: var(--color-gold);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   ROOM TITLE
+======================================== */
+
+.room-title {
+    color: var(--color-gold);
+
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: var(--font-weight-semibold);
+
+    line-height: 1.1;
+
+    text-shadow: var(--glow-gold);
+}
+
+
+/* ========================================
+   ROOM SUBTITLE
+======================================== */
+
+.room-subtitle {
+    font-family: var(--font-heading);
+
+    font-size: clamp(1.4rem, 3vw, 2rem);
+
+    font-weight: var(--font-weight-medium);
+
+    color: var(--text-primary);
+}
+
+
+/* ========================================
+   ROOM DESCRIPTION
+======================================== */
+
+.room-description {
+    max-width: 560px;
+
+    color: var(--text-primary);
+
+    font-size: var(--font-size-md);
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   ROOM NAVIGATION ACTIONS
+======================================== */
+
+.room-actions {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: var(--space-md);
+
+    max-width: 800px;
+
+    margin-top: var(--space-md);
+}
+
+
+/* ========================================
+   ENTRANCE TITLE
+======================================== */
+
+.room-entrance-title {
+    font-style: italic;
+
+    font-size: clamp(3rem, 8vw, 6rem);
+}
+
+
+/* ========================================
+   TEMPORARY AVATAR GREETING
+======================================== */
+
+.room-greeting {
+    position: relative;
+
+    width: min(100%, 520px);
+
+    padding: var(--space-lg);
+
+    background-color: rgba(23, 22, 25, 0.8);
+
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+
+    backdrop-filter: blur(10px);
+
+    text-align: left;
+}
+
+.room-greeting-name {
+    display: block;
+
+    margin-bottom: var(--space-sm);
+
+    color: var(--color-gold);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: var(--font-weight-semibold);
+}
+
+.room-greeting-message {
+    color: var(--text-primary);
+
+    font-size: var(--font-size-sm);
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   TEMPORARY ENTRANCE DOORS
+======================================== */
+
+.entrance-doors {
+    display: flex;
+
+    width: clamp(130px, 18vw, 210px);
+
+    aspect-ratio: 1.15;
+
+    padding: 5px;
+
+    background-color: #151316;
+
+    border: 2px solid var(--color-gold-dark);
+
+    border-radius: var(--radius-sm);
+
+    box-shadow:
+        var(--shadow-lg),
+        var(--glow-gold);
+
+    flex-shrink: 0;
+}
+
+.entrance-door {
+    position: relative;
+
+    flex: 1;
+
+    background: linear-gradient(
+        90deg,
+        #38271D,
+        #654936,
+        #493326
+    );
+
+    border: 1px solid #241912;
+}
+
+.entrance-door::before {
+    content: '';
+
+    position: absolute;
+
+    inset: 8%;
+
+    border: 1px solid rgba(212, 175, 119, 0.35);
+}
+
+.entrance-door::after {
+    content: '';
+
+    position: absolute;
+
+    top: 46%;
+
+    width: 4px;
+    height: 18%;
+
+    background-color: var(--color-gold);
+
+    border-radius: var(--radius-full);
+}
+
+.entrance-door-left::after {
+    right: 12%;
+}
+
+.entrance-door-right::after {
+    left: 12%;
+}
+
+
+/* ========================================
+   MOBILE ROOM LAYOUT
+======================================== */
+
+@media (max-width: 600px) {
+
+    .room-content {
+        gap: var(--space-md);
+
+        padding: var(--space-lg);
+    }
+
+    .room-description {
+        font-size: var(--font-size-sm);
+    }
+
+    .room-actions {
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: var(--space-sm);
+    }
+
+    .room-actions .btn {
+        width: 100%;
+
+        max-width: 320px;
+    }
+
+    .room-greeting {
+        padding: var(--space-md);
+    }
+}
+
+
+/* ========================================
+   SHORT SCREEN SUPPORT
+======================================== */
+
+@media (max-height: 700px) {
+
+    .room-content {
+        justify-content: flex-start;
+
+        gap: var(--space-md);
+    }
+
+    .room-title {
+        font-size: 2.5rem;
+    }
+
+    .entrance-doors {
+        width: 120px;
+    }
+}

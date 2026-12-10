@@ -1,0 +1,427 @@
+/* ========================================
+   SCENE CONTAINER
+======================================== */
+
+.scene {
+    position: relative;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background-color: var(--background-secondary);
+}
+
+
+/* ========================================
+   CAMERA
+======================================== */
+
+.scene-camera {
+    position: absolute;
+
+    inset: 0;
+
+    transform: scale(1);
+    transform-origin: center center;
+
+    transition:
+        transform var(--transition-cinematic);
+}
+
+
+/* ========================================
+   SHARED SCENE LAYER
+======================================== */
+
+.scene-layer {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   BACKGROUND LAYER
+======================================== */
+
+.scene-background {
+    z-index: var(--z-background);
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+/* ========================================
+   FURNITURE LAYER
+======================================== */
+
+.scene-furniture {
+    z-index: var(--z-furniture);
+}
+
+
+/* ========================================
+   INTERACTIVE OBJECTS LAYER
+======================================== */
+
+.scene-objects {
+    z-index: var(--z-objects);
+}
+
+
+/* ========================================
+   AVATAR LAYER
+======================================== */
+
+.scene-avatar {
+    z-index: var(--z-avatar);
+}
+
+
+/* ========================================
+   DIALOGUE LAYER
+======================================== */
+
+.scene-dialogue {
+    z-index: var(--z-dialogue);
+}
+
+
+/* ========================================
+   NAVIGATION LAYER
+======================================== */
+
+.scene-navigation {
+    z-index: var(--z-navigation);
+}
+
+
+/* ========================================
+   OVERLAY LAYER
+======================================== */
+
+.scene-overlay {
+    z-index: var(--z-overlay);
+
+    background-color: var(--color-black);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 450ms ease-in-out;
+}
+
+.scene-overlay.is-active {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* ========================================
+   MODAL LAYER
+======================================== */
+
+.scene-modal {
+    z-index: var(--z-modal);
+}
+
+
+/* ========================================
+   INTERACTIVE CHILD ELEMENTS
+======================================== */
+
+.scene-layer button,
+.scene-layer a,
+.scene-layer input,
+.scene-layer textarea,
+.scene-layer select,
+.scene-interactive {
+    pointer-events: auto;
+}
+
+/* ========================================
+   TEMPORARY DEMONSTRATION SCENE
+======================================== */
+
+.demo-background {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(212, 175, 119, 0.15),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #343137 0%,
+            #242226 74%,
+            #594235 74%,
+            #30251F 100%
+        );
+}
+
+
+/* ========================================
+   TEMPORARY WALL SIGN
+======================================== */
+
+.demo-wall-sign {
+    position: absolute;
+
+    top: 10%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    text-align: center;
+}
+
+.demo-wall-sign h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+
+    font-style: italic;
+
+    color: var(--color-gold);
+
+    text-shadow: var(--glow-gold);
+}
+
+.demo-wall-sign p {
+    margin-top: var(--space-sm);
+
+    color: var(--text-secondary);
+
+    font-size: var(--font-size-xs);
+
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   TEMPORARY KIOSK
+======================================== */
+
+.demo-kiosk {
+    position: absolute;
+
+    bottom: 18%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: transparent;
+    border: none;
+}
+
+.demo-kiosk-screen {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: var(--space-sm);
+
+    width: clamp(160px, 20vw, 260px);
+    height: clamp(110px, 20vh, 170px);
+
+    background-color: var(--color-charcoal-dark);
+
+    border: 3px solid var(--color-gold-dark);
+    border-radius: var(--radius-lg);
+
+    color: var(--color-gold);
+
+    box-shadow: var(--shadow-lg);
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.demo-kiosk:hover .demo-kiosk-screen,
+.demo-kiosk:focus-visible .demo-kiosk-screen {
+    border-color: var(--color-gold-light);
+
+    box-shadow: var(--glow-gold-strong);
+}
+
+.demo-kiosk-title {
+    font-family: var(--font-heading);
+
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: var(--font-weight-semibold);
+}
+
+.demo-kiosk-description {
+    color: var(--text-secondary);
+
+    font-size: var(--font-size-xs);
+}
+
+.demo-kiosk-stand {
+    width: clamp(40px, 5vw, 70px);
+    height: clamp(60px, 15vh, 150px);
+
+    background: linear-gradient(
+        90deg,
+        #444047,
+        #77747B,
+        #444047
+    );
+
+    border-right: 3px solid var(--color-gold);
+}
+
+.demo-kiosk-base {
+    width: clamp(100px, 12vw, 160px);
+    height: 12px;
+
+    background-color: var(--color-charcoal-dark);
+
+    border: 1px solid var(--color-gold-dark);
+    border-radius: var(--radius-sm);
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* ========================================
+   TEMPORARY NAVIGATION
+======================================== */
+
+.demo-navigation {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: var(--space-md);
+
+    padding: var(--space-xl);
+}
+
+
+/* ========================================
+   TEMPORARY CAMERA ZOOM
+======================================== */
+
+.scene-camera.is-zoomed {
+    transform-origin: 50% 55%;
+
+    transform: scale(1.6);
+}
+
+/* ========================================
+   SCENE TRANSITION STATE
+======================================== */
+
+.scene.is-transitioning {
+    cursor: wait;
+}
+
+.scene.is-transitioning .scene-camera,
+.scene.is-transitioning .scene-dialogue,
+.scene.is-transitioning .scene-navigation {
+    user-select: none;
+}
+
+
+/* ========================================
+   CAMERA RESET
+======================================== */
+
+.scene-camera.is-resetting {
+    transition: none;
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scene-overlay,
+    .scene-camera {
+        transition: none !important;
+    }
+}
+
+
+/* ========================================
+   TEMPORARY MOBILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .demo-navigation {
+        padding: var(--space-lg) var(--space-md);
+
+        gap: var(--space-sm);
+    }
+
+    .demo-navigation .btn {
+        padding: 0.75rem 1rem;
+
+        font-size: var(--font-size-xs);
+    }
+
+    .demo-wall-sign p {
+        letter-spacing: 0.15em;
+    }
+}
+
+
+/* ========================================
+   SHORT SCREEN ADJUSTMENTS
+======================================== */
+
+@media (max-height: 550px) {
+
+    .demo-wall-sign {
+        top: 4%;
+    }
+
+    .demo-wall-sign h1 {
+        font-size: 2rem;
+    }
+
+    .demo-wall-sign p {
+        display: none;
+    }
+
+    .demo-kiosk {
+        bottom: 24%;
+    }
+
+    .demo-kiosk-screen {
+        height: 90px;
+    }
+
+    .demo-kiosk-stand {
+        height: 45px;
+    }
+
+    .demo-navigation {
+        padding: var(--space-sm);
+    }
+}
