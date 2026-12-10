@@ -1,3 +1,8 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # Logs
 logs
 *.log
@@ -22,3 +27,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+Thumbs.db
+Desktop.ini
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Testing
+coverage/
