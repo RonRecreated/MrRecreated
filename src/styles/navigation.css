@@ -1,0 +1,56 @@
+#app.office-layout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+}
+
+.office-directory {
+    grid-row: 1;
+    display: flex;
+    gap: var(--space-xs);
+    align-items: center;
+    justify-content: safe center;
+    overflow-x: auto;
+    padding: 0.5rem var(--space-md);
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.office-directory[hidden] {
+    display: none;
+}
+
+.office-directory a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.8rem;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.office-directory a:hover,
+.office-directory a:focus-visible {
+    color: var(--color-ivory);
+}
+
+.office-directory a[aria-current="page"] {
+    color: var(--color-gold-light);
+    border-bottom-color: var(--color-gold);
+}
+
+.office-layout > .scene {
+    grid-row: 2;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Keep the top of long rooms reachable on short screens. */
+.office-layout .room-content {
+    justify-content: safe center;
+}

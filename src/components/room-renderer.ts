@@ -1,6 +1,6 @@
 import type { SceneElements } from '../types/scene';
 
-import type { Room, RoomId } from '../types/room';
+import type { Room } from '../types/room';
 
 
 // ========================================
@@ -9,8 +9,7 @@ import type { Room, RoomId } from '../types/room';
 
 export function renderRoom(
     scene: SceneElements,
-    room: Room,
-    onNavigate: (destination: RoomId) => void
+    room: Room
 ): void {
 
     // Update browser title
@@ -179,40 +178,15 @@ export function renderRoom(
     actions.classList.add('room-actions');
 
 
-    room.actions.forEach((action) => {
+    for (const action of room.actions) {
+        const link = document.createElement('a');
 
-        const button = document.createElement('button');
+        link.href = `#${action.destination}`;
+        link.textContent = action.label;
+        link.classList.add('btn', room.id === 'entrance' ? 'btn-primary' : 'btn-secondary');
 
-        button.type = 'button';
-
-        button.classList.add('btn');
-
-
-        if (room.id === 'entrance') {
-
-            button.classList.add('btn-primary');
-
-        } else {
-
-            button.classList.add('btn-secondary');
-
-        }
-
-
-        button.textContent = action.label;
-
-
-        // Request navigation
-        button.addEventListener('click', () => {
-
-            onNavigate(action.destination);
-
-        });
-
-
-        actions.append(button);
-
-    });
+        actions.append(link);
+    }
 
 
     content.append(actions);

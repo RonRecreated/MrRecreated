@@ -126,15 +126,7 @@ export class SceneManager {
 
 
             // Render destination room
-            renderRoom(
-                this.scene,
-                room,
-                (destination) => {
-
-                    void this.goTo(destination);
-
-                }
-            );
+            renderRoom(this.scene, room);
 
 
             // Update room history

@@ -1,31 +1,27 @@
-// ========================================
 // GLOBAL STYLES
-// ========================================
 
 import './styles/variables.css';
 import './styles/global.css';
 import './styles/components.css';
 import './styles/scenes.css';
 import './styles/rooms.css';
+import './styles/navigation.css';
+import './styles/responsive.css';
 
 
-// ========================================
 // COMPONENTS
-// ========================================
 
 import { createScene } from './components/scene';
+import { createOfficeNavigation } from './components/office-navigation';
 
 
-// ========================================
 // SYSTEMS
-// ========================================
 
 import { SceneManager } from './systems/scene-manager';
+import { startRoomRouter } from './systems/room-router';
 
 
-// ========================================
 // APPLICATION INITIALIZATION
-// ========================================
 
 const app = document.querySelector<HTMLElement>('#app');
 
@@ -34,24 +30,20 @@ if (!app) {
 }
 
 
-// ========================================
 // CREATE SCENE
-// ========================================
 
 const scene = createScene();
 
-app.replaceChildren(scene.container);
+const directory = createOfficeNavigation();
 
-
-// ========================================
 // INITIALIZE SCENE MANAGER
-// ========================================
 
-const sceneManager = new SceneManager(scene);
+const manager = new SceneManager(scene);
+
+app.classList.add('office-layout');
+app.replaceChildren(directory.element,scene.container);
 
 
-// ========================================
 // LOAD INITIAL ROOM
-// ========================================
 
-void sceneManager.goTo('entrance');
+startRoomRouter(manager, directory.setCurrentRoom);
