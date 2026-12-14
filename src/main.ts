@@ -7,6 +7,7 @@ import './styles/scenes.css';
 import './styles/rooms.css';
 import './styles/navigation.css';
 import './styles/responsive.css';
+import './styles/entrance.css';
 
 
 // COMPONENTS

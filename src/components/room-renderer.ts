@@ -1,3 +1,5 @@
+import { renderEntrance } from './entrance';
+
 import type { SceneElements } from '../types/scene';
 
 import type { Room } from '../types/room';
@@ -34,6 +36,14 @@ export function renderRoom(
         room.backgroundClass
     );
 
+    // PHOTOREALISTIC ENTRANCE
+
+    if (room.id === 'entrance') {
+
+        renderEntrance(scene);
+
+        return;
+    }
 
     // Create room content container
     const content = document.createElement('div');
@@ -49,9 +59,7 @@ export function renderRoom(
 
     number.classList.add('room-number');
 
-    number.textContent = room.id === 'entrance'
-        ? 'Welcome to'
-        : `Room ${room.number}`;
+    number.textContent = `Room ${room.number}`;
 
     content.append(number);
 
@@ -67,10 +75,6 @@ export function renderRoom(
     title.textContent = room.title;
 
     title.tabIndex = -1;
-
-    if (room.id === 'entrance') {
-        title.classList.add('room-entrance-title');
-    }
 
     content.append(title);
 
@@ -114,33 +118,7 @@ export function renderRoom(
     content.append(description);
 
 
-    // ========================================
-    // TEMPORARY ENTRANCE DOORS
-    // ========================================
-
-    if (room.id === 'entrance') {
-
-        const doors = document.createElement('div');
-
-        doors.classList.add('entrance-doors');
-
-        doors.setAttribute('aria-hidden', 'true');
-
-        doors.innerHTML = `
-            <div class="entrance-door entrance-door-left">
-            </div>
-
-            <div class="entrance-door entrance-door-right">
-            </div>
-        `;
-
-        content.append(doors);
-    }
-
-
-    // ========================================
     // TEMPORARY AVATAR GREETING
-    // ========================================
 
     if (room.greeting) {
 
@@ -183,7 +161,7 @@ export function renderRoom(
 
         link.href = `#${action.destination}`;
         link.textContent = action.label;
-        link.classList.add('btn', room.id === 'entrance' ? 'btn-primary' : 'btn-secondary');
+        link.classList.add('btn', 'btn-secondary');
 
         actions.append(link);
     }
