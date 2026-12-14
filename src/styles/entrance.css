@@ -536,3 +536,79 @@
         display: none;
     }
 }
+
+/* ========================================
+   CAMERA MOVEMENT
+======================================== */
+
+.office-entrance.is-entering {
+    cursor: default;
+}
+
+.office-entrance.is-entering
+.entrance-environment {
+    will-change: transform;
+}
+
+
+/* ========================================
+   HIDE DOORBELL INTERACTION
+======================================== */
+
+.office-entrance.is-entering
+.office-doorbell {
+    pointer-events: none;
+}
+
+
+/* ========================================
+   HIDE COMPLETED DOORS
+======================================== */
+
+.office-entrance.is-open
+.office-door {
+    visibility: hidden;
+}
+
+
+/* ========================================
+   CINEMATIC EDGE SHADOW
+======================================== */
+
+.office-entrance::after {
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 45%,
+        rgba(0, 0, 0, 0.25) 100%
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 8;
+
+    transition: opacity 800ms ease;
+}
+
+.office-entrance.is-entering::after {
+    opacity: 1;
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .office-entrance::after {
+        display: none;
+    }
+}

@@ -2,6 +2,8 @@ import type { SceneElements } from '../types/scene';
 
 import { playDoorbell } from '../systems/audio';
 
+import { Camera } from '../systems/camera';
+
 
 // ========================================
 // ENTRANCE TIMING
@@ -15,7 +17,11 @@ const entranceTiming = {
 
     greetingFade: 500,
 
-    officePreview: 700
+    cameraDelay: 800,
+
+    cameraDuration: 2400,
+
+    cameraZoom: 1.2
 
 };
 
@@ -148,14 +154,28 @@ export function renderEntrance(
         entrance.querySelectorAll<HTMLElement>(
             '.office-door'
         );
+    
+    const environment =
+        entrance.querySelector<HTMLElement>(
+            '.entrance-environment'
+        );
+
+    const doorway =
+        entrance.querySelector<HTMLElement>(
+            '.office-doorway'
+        );
 
 
-    if (!doorbell || !greeting || doors.length !== 2) {
+    if (!doorbell || !greeting || !environment || !doorway || doors.length !== 2) {
 
         throw new Error(
             'Required entrance elements were not found.'
         );
     }
+
+    // INITIALIZE CAMERA
+
+    const camera = new Camera(environment, entrance);
 
 
     // ========================================
@@ -238,42 +258,82 @@ export function renderEntrance(
 
 
         // ========================================
-        // OPEN THE DOORS
+        // BEGIN ENTRANCE SEQUENCE
         // ========================================
 
         entrance.classList.add('is-opening');
 
+        entrance.classList.add('is-entering');
 
-        // Wait for both door animations
-        const animations = Array.from(doors)
+
+        // ========================================
+        // COLLECT DOOR ANIMATIONS
+        // ========================================
+
+        const doorAnimations = Array.from(doors)
             .flatMap(door => door.getAnimations());
+
+
+        // ========================================
+        // START CAMERA MOVEMENT
+        // ========================================
+
+        const cameraMovement = camera.moveTo(
+            doorway,
+            {
+                duration: entranceTiming.cameraDuration,
+
+                delay: entranceTiming.cameraDelay,
+
+                zoomMultiplier: entranceTiming.cameraZoom,
+
+                easing: 'cubic-bezier(0.45, 0, 0.2, 1)'
+            }
+        );
+
+
+        // ========================================
+        // WAIT FOR THE DOORS
+        // ========================================
 
         await Promise.allSettled(
 
-            animations.map(animation => animation.finished)
+            doorAnimations.map(
+                animation => animation.finished
+            )
 
         );
 
 
         if (!isEntranceActive()) {
+
+            camera.reset();
+
             return;
         }
 
 
-        // Mark the doors as fully opened
+        // Both doors are now open
         entrance.classList.add('is-open');
 
 
-        // Briefly reveal the office interior
-        await delay(entranceTiming.officePreview);
+        // ========================================
+        // WAIT FOR CAMERA TO ARRIVE
+        // ========================================
+
+        await cameraMovement;
+
 
         if (!isEntranceActive()) {
+
+            camera.reset();
+
             return;
         }
 
 
         // ========================================
-        // ENTER MAIN OFFICE
+        // ENTER THE MAIN OFFICE
         // ========================================
 
         window.location.hash = 'office';
