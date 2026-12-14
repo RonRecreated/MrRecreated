@@ -4,6 +4,8 @@ import type { SceneElements } from '../types/scene';
 
 import type { Room } from '../types/room';
 
+import { renderOffice } from './office';
+
 
 // ========================================
 // ROOM RENDERER
@@ -41,6 +43,15 @@ export function renderRoom(
     if (room.id === 'entrance') {
 
         renderEntrance(scene);
+
+        return;
+    }
+
+    // PHOTOREALISTIC MAIN OFFICE
+
+    if (room.id === 'office') {
+
+        renderOffice(scene);
 
         return;
     }
