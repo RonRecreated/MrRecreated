@@ -562,3 +562,37 @@
         transition: none;
     }
 }
+
+/* ========================================
+   DESK INDICATOR WITH AVATAR
+======================================== */
+
+.office-desk .hotspot-indicator {
+    position: absolute;
+
+    left: 75%;
+    top: 50%;
+
+    margin-left: -6.5px;
+    margin-top: -6.5px;
+}
+
+.office-desk .hotspot-label {
+    left: 75%;
+}
+
+
+/* ========================================
+   MOBILE DESK INDICATOR
+======================================== */
+
+@media (orientation: portrait) {
+
+    .office-desk .hotspot-indicator {
+        left: 80%;
+    }
+
+    .office-desk .hotspot-label {
+        left: 80%;
+    }
+}

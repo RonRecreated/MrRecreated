@@ -4,6 +4,8 @@ import type { RoomId } from '../types/room';
 
 import { rooms } from '../data/rooms';
 
+import { createAvatar } from './avatar';
+
 
 // ========================================
 // OFFICE INTERACTIVE OBJECT
@@ -101,7 +103,7 @@ export function renderOffice(
             <div class="office-interactions"></div>
 
 
-            <!-- Future avatar -->
+            <!-- Mr. Recreated avatar -->
 
             <div class="office-host"></div>
 
@@ -111,6 +113,29 @@ export function renderOffice(
 
 
     scene.objects.append(office);
+
+    // INITIALIZE MR. RECREATED AVATAR
+
+    const host =
+        office.querySelector<HTMLDivElement>(
+            '.office-host'
+        );
+
+
+    if (!host) {
+
+        throw new Error(
+            'Office avatar container was not found.'
+        );
+    }
+
+
+    // Create the avatar
+    const avatar = createAvatar();
+
+
+    // Display avatar in the office
+    host.append(avatar);
 
 
     // ========================================

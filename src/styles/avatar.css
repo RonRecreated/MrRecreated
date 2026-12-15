@@ -1,0 +1,220 @@
+/* ========================================
+   AVATAR CONTAINER
+======================================== */
+
+.avatar {
+    position: absolute;
+
+    left: 41%;
+    bottom: 5%;
+
+    height: 65%;
+
+    aspect-ratio: 1122 / 1402;
+
+    transform: translateX(-50%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    isolation: isolate;
+
+    transition:
+        opacity 700ms ease;
+}
+
+
+/* ========================================
+   AVATAR LOADED
+======================================== */
+
+.avatar.is-ready {
+    opacity: 1;
+}
+
+
+/* ========================================
+   CHARACTER CONTAINER
+======================================== */
+
+.avatar-character {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    transform-origin: center bottom;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   AVATAR IMAGE
+======================================== */
+
+.avatar-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center bottom;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+/* ========================================
+   AVATAR GROUND SHADOW
+======================================== */
+
+.avatar-shadow {
+    position: absolute;
+
+    bottom: -0.5%;
+    left: 51%;
+
+    width: 44%;
+    height: 5%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.35) 40%,
+        rgba(0, 0, 0, 0.12) 65%,
+        transparent 80%
+    );
+
+    filter: blur(5px);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   SECONDARY FLOOR SHADOW
+======================================== */
+
+.avatar-shadow::before {
+    content: '';
+
+    position: absolute;
+
+    bottom: 20%;
+    left: 5%;
+
+    width: 120%;
+    height: 160%;
+
+    transform: rotate(-8deg);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.25),
+        transparent 70%
+    );
+
+    filter: blur(8px);
+}
+
+/* ========================================
+   AVATAR ENTRANCE ANIMATION
+======================================== */
+
+.avatar.is-ready .avatar-character {
+    animation:
+        avatar-arrival 900ms ease-out both;
+}
+
+@keyframes avatar-arrival {
+
+    0% {
+        opacity: 0;
+
+        transform: translateY(1.5%);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   SHADOW ENTRANCE
+======================================== */
+
+.avatar.is-ready .avatar-shadow {
+    animation:
+        avatar-shadow-arrival 900ms ease-out both;
+}
+
+@keyframes avatar-shadow-arrival {
+
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   PORTRAIT AVATAR POSITIONING
+======================================== */
+
+@media (orientation: portrait) {
+
+    .avatar {
+        left: 40%;
+
+        bottom: 7%;
+
+        height: 49%;
+    }
+
+    .avatar-shadow {
+        width: 48%;
+
+        height: 5%;
+
+        filter: blur(4px);
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .avatar {
+        transition: none;
+    }
+
+    .avatar.is-ready .avatar-character,
+    .avatar.is-ready .avatar-shadow {
+        animation: none;
+    }
+}

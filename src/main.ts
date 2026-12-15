@@ -9,6 +9,7 @@ import './styles/navigation.css';
 import './styles/responsive.css';
 import './styles/entrance.css';
 import './styles/office.css';
+import './styles/avatar.css';
 
 
 // COMPONENTS
