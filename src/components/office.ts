@@ -6,6 +6,8 @@ import { rooms } from '../data/rooms';
 
 import { createAvatar } from './avatar';
 
+import { mountOfficeGuide } from './office-guide';
+
 
 // ========================================
 // OFFICE INTERACTIVE OBJECT
@@ -232,8 +234,15 @@ export function renderOffice(
         );
 
 
-        interactions.append(link);
+                interactions.append(link);
 
     });
+
+
+    // ========================================
+    // INITIALIZE INTERACTIVE OFFICE GUIDE
+    // ========================================
+
+    mountOfficeGuide(office);
 
 }

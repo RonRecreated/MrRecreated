@@ -1,0 +1,132 @@
+.office-host .guide-trigger {
+    position: absolute;
+    left: 41%;
+    top: 32%;
+    transform: translateX(-50%);
+    width: 8%;
+    min-width: 44px;
+    height: 32%;
+    min-height: 44px;
+    pointer-events: auto;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+.guide-trigger span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    padding: 6px 10px;
+    border-radius: 18px;
+    border: 1px solid #d4af77;
+    background: #211d19ee;
+    color: #fff4df;
+    font: 500 12px/1.4 var(--font-body);
+}
+.guide-trigger[aria-expanded="true"] span { visibility: hidden; }
+.office-environment .guide-panel {
+    position: absolute;
+    z-index: 40;
+    top: 25%;
+    left: 48%;
+    width: min(31%, 390px);
+    max-height: 34%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    padding: 10px 16px 16px;
+    border: 1px solid #d4af77;
+    border-radius: 5px 20px 20px;
+    color: #f5f0e8;
+    background: rgba(26, 23, 23, .97);
+    box-shadow: 0 12px 32px #13090066;
+    font: 400 15px/1.48 var(--font-body);
+}
+.guide-panel[hidden] { display: none; }
+.guide-panel header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #e8cb9d;
+    font: 600 24px/1.1 var(--font-heading);
+}
+.guide-panel header button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    width: 44px;
+    height: 44px;
+    font: 24px var(--font-body);
+}
+.guide-copy strong, .guide-copy cite { display: block; color: #e8cb9d; }
+.guide-copy strong { margin-bottom: 5px; }
+.guide-copy blockquote { margin: 10px 0 4px; font-family: Georgia, serif; }
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+.guide-actions :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d4af7788;
+    background: #ffffff08;
+    color: #fff6e8;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font: 500 14px/1.3 var(--font-body);
+    text-decoration: none;
+    min-height: 44px;
+}
+.guide-actions :is(button,a):is(:hover,:focus-visible),
+.guide-actions > :first-child {
+    background: #e8cb9d;
+    color: #211a15;
+}
+.office-interactions .office-hotspot.guide-highlight {
+    outline: 2px solid #fff3ca;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 24px #ffcb657a, 0 0 20px #ffd584;
+    background: #ffbf471f;
+}
+.guide-highlight .hotspot-indicator { background: white; }
+@media (orientation: portrait) {
+    .office-host .guide-trigger {
+        left: 40%;
+        top: 45%;
+        width: 19%;
+        height: 21%;
+    }
+    .office-environment .guide-panel {
+        top: auto;
+        bottom: 2%;
+        left: 3%;
+        width: 94%;
+        max-height: 40%;
+        border-radius: 18px;
+        font-size: 14px;
+    }
+}
+@media (orientation: landscape) and (max-width: 1100px),
+       (orientation: landscape) and (max-height: 600px) {
+    .office-environment .guide-panel {
+        inset: auto 1% 1% auto;
+        width: min(53%, 460px);
+        max-height: 100%;
+        padding: 6px 12px 12px;
+        font-size: 14px;
+    }
+    .office-environment:has(.guide-highlight) .guide-panel {
+        top: 1%;
+        bottom: auto;
+        max-height: 54%;
+    }
+    .office-environment:has(.office-kiosk.guide-highlight) .guide-panel {
+        left: 1%;
+        right: auto;
+    }
+}
