@@ -8,6 +8,8 @@ import { createAvatar } from './avatar';
 
 import { mountOfficeGuide } from './office-guide';
 
+import { mountOfficeMotion } from './office-motion';
+
 
 // ========================================
 // OFFICE INTERACTIVE OBJECT
@@ -239,10 +241,11 @@ export function renderOffice(
     });
 
 
-    // ========================================
     // INITIALIZE INTERACTIVE OFFICE GUIDE
-    // ========================================
 
     mountOfficeGuide(office);
+
+    // Initialize environmental movement
+    mountOfficeMotion(office);
 
 }
