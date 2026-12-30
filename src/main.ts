@@ -10,6 +10,7 @@ import './styles/responsive.css';
 import './styles/entrance.css';
 import './styles/office.css';
 import './styles/avatar.css';
+import './styles/environment.css';
 
 
 // COMPONENTS

@@ -1,0 +1,137 @@
+/* ========================================
+   ENVIRONMENT SETTINGS
+======================================== */
+
+:root {
+
+    --environment-blur: 28px;
+
+    --environment-brightness: 0.48;
+
+    --environment-scale: 1.15;
+
+}
+
+
+/* ========================================
+   ENVIRONMENT CONTAINERS
+======================================== */
+
+.office-entrance,
+.main-office {
+
+    isolation: isolate;
+
+    background-color: #171619;
+
+}
+
+
+/* ========================================
+   SHARED EXTENDED BACKGROUND
+======================================== */
+
+.office-entrance::before,
+.main-office::before {
+
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-size: cover;
+
+    filter:
+        blur(var(--environment-blur))
+        brightness(var(--environment-brightness));
+
+    transform: scale(var(--environment-scale));
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+
+/* ========================================
+   DESKTOP ENTRANCE BACKGROUND
+======================================== */
+
+.office-entrance::before {
+
+    background-image:
+        url('/images/entrance/entrance-desktop.png');
+
+}
+
+
+/* ========================================
+   DESKTOP OFFICE BACKGROUND
+======================================== */
+
+.main-office::before {
+
+    background-image:
+        url('/images/rooms/office-desktop.png');
+
+}
+
+
+/* ========================================
+   PORTRAIT BACKGROUNDS
+======================================== */
+
+@media (orientation: portrait) {
+
+    .office-entrance::before {
+
+        background-image:
+            url('/images/entrance/entrance-mobile.png');
+
+    }
+
+    .main-office::before {
+
+        background-image:
+            url('/images/rooms/office-mobile.png');
+
+    }
+
+}
+
+/* ========================================
+   ENVIRONMENT EDGE BLENDING
+======================================== */
+
+.entrance-environment,
+.office-environment {
+
+    box-shadow:
+        -20px 0 45px rgba(0, 0, 0, 0.28),
+        20px 0 45px rgba(0, 0, 0, 0.28);
+
+}
+
+
+/* ========================================
+   PORTRAIT EDGE BLENDING
+======================================== */
+
+@media (orientation: portrait) {
+
+    .entrance-environment,
+    .office-environment {
+
+        box-shadow:
+            0 -20px 45px rgba(0, 0, 0, 0.28),
+            0 20px 45px rgba(0, 0, 0, 0.28);
+
+    }
+
+}
